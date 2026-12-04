@@ -28,18 +28,18 @@ sudo eac-setup boot
 ```
 sudo eac-status
 ```
-## CachyOS Recovery
+# CachyOS Recovery
 ```
 sudo pacman -S cachyos-recovery
 ```
-## Configuration
+# Configuration
 ```
 cd ~/Projects
 sudo wget https://raw.githubusercontent.com/badams700/linux-setup/main/CachyOS/config.sh
 chmod +x config.sh
 ./config.sh
 ```
-## Install from KDE Widgets
+# Install from KDE Widgets
 - CatWalk
 - Plasmusic Toolbar
 - KDE Control Station
