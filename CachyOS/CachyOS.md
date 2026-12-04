@@ -4,86 +4,37 @@ timedatectl set-local-rtc 1
 ```
 # Snapshots
 ```
-sudo pacman -S snapper snap-pac btrfs-assistant
+sudo pacman -S cachyos-snapper-support btrfs-assistant
 ```
 Configure and take a base snapshot.
 # Bootloader Configuration (systemd-boot)
-## Install utilities 
-```
-sudo pacman -S sbctl systemd-ukify sbsigntools
-```
-## Edit mkinitcpio preset configuration
-```
-sudo vim /etc/mkinitcpio.conf
-```
-add modules "nvidia nvidia_modeset nvidia_uvm nvidia_drm"
-```
-sudo vim /etc/mkinitcpio.d/linux-cachyos.preset
-```
-```
-default_uki="/boot/EFI/Linux/cachyos.efi"
-```
-Same for LTS
-## Generate UKI
-```
-sudo mkinitcpio -P
-```
-Delete unneeded files from /boot
 ## Edit /boot/loader/loader.conf
 ```
 sudo vim /boot/loader/loader.conf
 ```
 ```
-default cachyos.efi
+default linux-cachyos.conf
 timeout 0
-console-mode keep
+console-mode max
 ```
-## Generate sbctl keys
+## Run Secure Boot setup through eac-setup
 ```
-sudo sbctl create-keys
-```
-## Enroll sbctl keys to UEFI
-```
-sudo sbctl enroll-keys -m
-```
-## Sign files
-```
-sudo sbctl-batch-sign
+sudo eac-setup
 ```
 ## Reboot to firmware and enable Secure Boot
 ```
 systemctl reboot --firmware-setup
 ```
-## Confirm Secure Boot is on
-```
-sudo sbctl status
-```
-```
-sudo bootctl status
-```
-## CachyOS Recovery
-```
-sudo pacman -S cachyos-recovery
-```
-## Add CachyOS Recovery to UEFI
-```
-sudo efibootmgr \
-  --create \
-  --disk /dev/nvme_n_ \
-  --part 1 \
-  --label "CachyOS (Recovery)" \
-  --loader /EFI/Linux/cachyos-recovery.efi \
-  --unicode
-```
-## Easy Anti-Cheat v2
-```
-sudo eac-setup
-```
+## Check EAC v2 
 ```
 sudo eac-setup boot
 ```
 ```
 sudo eac-status
+```
+## CachyOS Recovery
+```
+sudo pacman -S cachyos-recovery
 ```
 # Applications
 ## Cider Repo
@@ -101,11 +52,11 @@ sudo pacman -S yay
 ```
 ## Install packages
 ```
-yay -S --needed 1password bazaar blender cava claude-desktop cmake ddcutil-service discord dysk epic-games-launcher-bin extra-cmake-modules ffmpeg flatpak fragments gimp git go handbrake impression jre-openjdk mission-center npm ntfs-3g ntfsprogs obs-studio-browser obsidian onlyoffice-bin openrgb prismlauncher protonplus proton-vpn-gtk-app qdiskinfo rpi-imager terminus-font thunderbird ttf-noto-nerd twintaillauncher-bin video-trimmer visual-studio-code-bin vlc xivlauncher zoom
+yay -S --needed 1password bazaar bup cava claude-desktop cmake darkly discord dolphin-plugins dysk epic-games-launcher-bin extra-cmake-modules ffmpeg flatpak git go jre-openjdk klassy kup kwin-effects-better-blur-dx mission-center npm ntfs-3g ntfsprogs okular openrgb proton-vpn-gtk-app qbittorrent qdiskinfo terminus-font ttf-noto-nerd visual-studio-code-bin vlc
 ```
 ## Flatpak
 ```
-flatpak install flathub com.rafaelmardojai.Blanket io.github.maniacx.BudsLink io.github.wartybix.Constrict com.github.huluti.Curtail com.github.tchx84.Flatseal com.github.tenderowl.frog it.mijorus.gearlever com.makemkv.MakeMKV io.github.alainm23.planify org.vinegarhq.Sober org.waywallen.waywallen app.zen_browser.zen 
+flatpak install flathub com.rafaelmardojai.Blanket io.github.maniacx.BudsLink io.github.wartybix.Constrict com.github.huluti.Curtail com.github.tchx84.Flatseal com.github.tenderowl.frog it.mijorus.gearlever com.makemkv.MakeMKV io.github.alainm23.planify org.vinegarhq.Sober org.waywallen.waywallen app.zen_browser.zen org.blender.Blender org.gimp.GIMP fr.handbrake.ghb io.gitlab.adhami3310.Impression com.obsproject.Studio md.obsidian.Obsidian org.onlyoffice.desktopeditors org.prismlauncher.PrismLauncher com.vysp3r.ProtonPlus org.raspberrypi.rpi-imager org.mozilla.thunderbird org.gnome.gitlab.YaLTeR.VideoTrimmer us.zoom.Zoom io.github.amit9838.mousam
 ```
 ## Calibre
 ```
@@ -113,8 +64,8 @@ sudo -v && wget -nv -O- https://download.calibre-ebook.com/linux-installer.sh | 
 ```
 ## Hardware Acceleration Scripts
 ```
-sudo wget -P ~/.config https://raw.githubusercontent.com/badams700/linux-setup/main/Files/chrome-flags.conf
-sudo wget -P ~/Desktop https://raw.githubusercontent.com/badams700/linux-setup/main/Files/steam_dev.cfg
+wget -P ~/.config https://raw.githubusercontent.com/badams700/linux-setup/main/Files/chrome-flags.conf
+wget -P ~/Desktop https://raw.githubusercontent.com/badams700/linux-setup/main/Files/steam_dev.cfg
 ```
 ## Fastfetch
 ```
@@ -124,21 +75,6 @@ wget -P ~/.config/fastfetch https://raw.githubusercontent.com/badams700/linux-se
 ## TTY Font
 ```
 echo 'FONT=ter-132b' | sudo tee -a /etc/vconsole.conf
-```
-## KDE Applications
-```
-yay -S --needed bup darkly dolphin-plugins kup kwin-effects-better-blur-dx okular plasma6-applets-audio-visualizer plasma6-applets-panel-colorizer
-```
-## Klassy
-```
-sudo pacman -S --needed git frameworkintegration gcc-libs glibc kcmutils kcolorscheme kconfig kcoreaddons kdecoration kguiaddons ki18n kiconthemes kwidgetsaddons kwindowsystem qt6-base qt6-declarative qt6-svg xdg-utils extra-cmake-modules kcmutils5 frameworkintegration5 kconfigwidgets5 kiconthemes5 kwindowsystem5
-```
-```
-cd ~/Projects
-git clone https://github.com/paulmcauley/klassy
-cd klassy
-git checkout plasma6.6
-./install.sh
 ```
 ## Orchis Theme
 ```
@@ -150,7 +86,7 @@ cd Orchis-kde/
 ## Window Blur
 ```
 cd ~/Projects
-sudo wget https://raw.githubusercontent.com/badams700/linux-setup/main/Files/blur.kwinrule
+wget https://raw.githubusercontent.com/badams700/linux-setup/main/Files/blur.kwinrule
 ```
 ## Papirus Icons
 ```
@@ -168,3 +104,6 @@ papirus-folders -C palebrown --theme Papirus-Dark
 - KDE Control Station
 - Simple Separator
 - Window Title Reborn
+- Plasma Audio Visualizer
+- Panel Colorizer
+- HDR Toggle
