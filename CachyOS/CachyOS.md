@@ -1,7 +1,3 @@
-# Time
-```
-timedatectl set-local-rtc 1
-```
 # Snapshots
 ```
 sudo pacman -S cachyos-snapper-support btrfs-assistant
