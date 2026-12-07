@@ -104,7 +104,7 @@
     {
       "type": "command",
       "key": "  \udb80\udfd5 Last Update",
-      "text": "echo 'command goes here'",
+      "text": "last=$(tac /var/log/pacman.log | grep -m 1 'starting full system upgrade' | awk -F'[][]' '{print $2}'); diff=$(( $(date +%s) - $(date -d \"$last\" +%s) )); d=$((diff / 86400)); h=$(((diff % 86400) / 3600)); out=''; [ $d -gt 0 ] && out=\"$d day$([ $d -ne 1 ] && echo s)\"; [ $h -gt 0 ] && out=\"${out:+$out, }$h hour$([ $h -ne 1 ] && echo s)\"; echo \"${out:-Just now}${out:+ ago}\"",
       "keyColor": "magenta"
     },
     {
