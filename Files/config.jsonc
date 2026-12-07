@@ -6,7 +6,7 @@
     "height": 15,
     "width": 15,
     "padding": {
-      "top": 3,
+      "top": 2,
       "left": 5
     }
   },
@@ -87,15 +87,7 @@
       "key": "  󰉦 Theme",
       "keyColor": "blue"
     },
-    {
-      "type": "custom",
-      "format": "\u001b[90m└────────────────────────────────────────────────┘"
-    },
     "break",
-    {
-      "type": "custom",
-      "format": "\u001b[90m┌───────────────Uptime / Last Update─────────────┐"
-    },
     {
       "type": "uptime",
       "key": "  \uf017 Uptime",
