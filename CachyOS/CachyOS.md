@@ -36,7 +36,7 @@ sudo pacman -S cachyos-recovery
 ```
 cd ~/Projects
 sudo wget https://raw.githubusercontent.com/badams700/linux-setup/main/CachyOS/config.sh
-chmod +x config.sh
+sudo chmod +x config.sh
 ./config.sh
 ```
 # Install from KDE Widgets
