@@ -3,16 +3,6 @@
 sudo pacman -S cachyos-snapper-support btrfs-assistant
 ```
 Configure and take a base snapshot.
-# Bootloader Configuration (systemd-boot)
-## Edit /boot/loader/loader.conf
-```
-sudo vim /boot/loader/loader.conf
-```
-```
-default linux-cachyos.conf
-timeout 0
-console-mode max
-```
 ## Run Secure Boot setup through eac-setup
 ```
 sudo eac-setup
