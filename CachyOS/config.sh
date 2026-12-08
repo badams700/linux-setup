@@ -29,7 +29,7 @@ sleep 3
 
 flatpak install -y flathub com.rafaelmardojai.Blanket io.github.maniacx.BudsLink io.github.wartybix.Constrict com.github.huluti.Curtail \
 com.github.tchx84.Flatseal com.github.tenderowl.frog com.makemkv.MakeMKV io.github.alainm23.planify org.vinegarhq.Sober org.waywallen.waywallen \
-app.zen_browser.zen com.obsproject.Studio org.gnome.gitlab.YaLTeR.VideoTrimmer io.github.amit9838.mousam org.kde.kwi com.stremio.Stremio io.github.aandrew_me.ytdn
+com.obsproject.Studio org.gnome.gitlab.YaLTeR.VideoTrimmer io.github.amit9838.mousam org.kde.kwi com.stremio.Stremio io.github.aandrew_me.ytdn
 
 echo "Installing Calibre..."
 sleep 3
